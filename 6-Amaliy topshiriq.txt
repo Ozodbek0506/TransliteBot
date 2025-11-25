@@ -1,0 +1,81 @@
+6-Amaliy topshiriq
+
+import numpy as np
+
+def softmax(x):
+    e_x = np.exp(x - np.max(x, axis=-1, keepdims=True))
+    return e_x / np.sum(e_x, axis=-1, keepdims=True)
+
+def yagona_boshli_attention(X, d_model):
+    W_Q = np.random.rand(d_model, d_model)
+    W_K = np.random.rand(d_model, d_model)
+    W_V = np.random.rand(d_model, d_model)
+    W_O = np.random.rand(d_model, d_model)
+
+    Q = X @ W_Q
+    K = X @ W_K
+    V = X @ W_V
+
+    baholar = (Q @ K.T) / np.sqrt(d_model)
+    P = softmax(baholar)
+    H = P @ V
+    chiqish = H @ W_O
+
+    print("=== Yagona boshli diqqat ===")
+    print("X:\n", X)
+    print("\nBaholar:\n", baholar)
+    print("\nP:\n", P)
+    print("\nChiqish:\n", chiqish)
+    print("=============================\n")
+
+    return chiqish
+
+def kop_boshli_attention(X, d_model, h):
+    d_head = d_model // h
+
+    W_Q = np.random.rand(d_model, d_model)
+    W_K = np.random.rand(d_model, d_model)
+    W_V = np.random.rand(d_model, d_model)
+    W_O = np.random.rand(d_model, d_model)
+
+    Q = X @ W_Q
+    K = X @ W_K
+    V = X @ W_V
+
+    Q = Q.reshape(X.shape[0], h, d_head)
+    K = K.reshape(X.shape[0], h, d_head)
+    V = V.reshape(X.shape[0], h, d_head)
+
+    bosh_natijalari = []
+
+    for i in range(h):
+        Q_i = Q[:, i, :]
+        K_i = K[:, i, :]
+        V_i = V[:, i, :]
+
+        S_i = (Q_i @ K_i.T) / np.sqrt(d_head)
+        P_i = softmax(S_i)
+        H_i = P_i @ V_i
+        bosh_natijalari.append(H_i)
+
+    H = np.concatenate(bosh_natijalari, axis=-1)
+    Y = H @ W_O
+
+    print("=== Ko'p boshli diqqat ===")
+    print("X:\n", X)
+    print(f"\nBoshlar soni: {h}, O'lcham: {d_head}")
+    for i, hi in enumerate(bosh_natijalari, start=1):
+        print(f"\n{i}-bosh:\n", hi)
+    print("\nBirlashtirilgan H:\n", H)
+    print("\nYakuniy Y:\n", Y)
+    print("==========================\n")
+
+    return Y
+
+if __name__ == "__main__":
+    T = 4
+    d_model = 8
+    h = 2
+    X = np.random.rand(T, d_model)
+    yagona_natija = yagona_boshli_attention(X, d_model)
+    kop_natija = kop_boshli_attention(X, d_model, h)

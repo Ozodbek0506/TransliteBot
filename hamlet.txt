@@ -1,0 +1,5 @@
+Natural Language Processing (NLP) — bu sun’iy intellektning tarmog‘i bo‘lib, u kompyuterlar va inson tillari o‘rtasidagi o‘zaro aloqani o‘rganadi.
+ NLP yordamida kompyuterlar inson nutqini tushunish, tahlil qilish, tarjima qilish va yaratishni o‘rganadi. 
+U matnlarni qayta ishlash, so‘zlarni ajratish, ma’noni aniqlash va mantiqiy bog‘lanishlarni topishga asoslanadi.
+ NLP ko‘plab sohalarda qo‘llaniladi: chat-botlar, ovozli yordamchilar, tarjima tizimlari, matn tahlili va spam filtrlashda. Asosiy texnologiyalari — tokenizatsiya, stemming, 
+ lemmatizatsiya, sintaktik tahlil va semantik tahlildir. NLP inson tilini mashinalar uchun tushunarli ko‘rinishga keltiradi.

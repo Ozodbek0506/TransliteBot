@@ -1,0 +1,45 @@
+5- amality topshiriq
+
+import re, collections
+
+with open("hamlet.txt", "rb") as fayl:
+    matn = fayl.read().decode("utf-8", errors="ignore")
+
+sozlar = matn.split()
+print("So'zlar soni:", len(sozlar))
+
+lugat = {" ".join(list(soz)) + " </w>": 1 for soz in sozlar}
+
+def juftliklarni_ol(lugat):
+    juftliklar = collections.Counter()
+    for soz, miqdor in lugat.items():
+        belgilar = soz.split()
+        for i in range(len(belgilar) - 1):
+            juftliklar[(belgilar[i], belgilar[i+1])] += miqdor
+    return juftliklar
+
+def birlashtir(juftlik, lugat_kir):
+    lugat_chiq = {}
+    p = re.escape(" ".join(juftlik))
+    andoza = re.compile(r"(?<!\S)" + p + r"(?!\S)")
+    for soz in lugat_kir:
+        yangi_soz = andoza.sub("".join(juftlik), soz)
+        lugat_chiq[yangi_soz] = lugat_kir[soz]
+    return lugat_chiq
+
+maks_lugat = 2000
+bpe_juftliklar = []
+
+while len(lugat) < maks_lugat:
+    juftliklar = juftliklarni_ol(lugat)
+    if not juftliklar:
+        break
+    eng_kop = max(juftliklar, key=juftliklar.get)
+    lugat = birlashtir(eng_kop, lugat)
+    bpe_juftliklar.append(eng_kop)
+
+with open("bpe_lugat.txt", "w", encoding="utf-8") as fayl:
+    for i, juft in enumerate(bpe_juftliklar, 1):
+        fayl.write(f"{i}: {juft}\n")
+
+print("BPE jarayoni tugadi, natija bpe_lugat.txt faylida.")
